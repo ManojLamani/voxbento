@@ -134,7 +134,7 @@ async def test_relay_booth_is_not_offered_its_own_channel(rooms):
     other = _page_relay(await _booth_page(rooms, "fr"))
     assert other["relay_booth_id"] == rooms.en_booth
     assert other["relay"]["language_name"] == "English"
-    assert other["relay"]["whep_url"].endswith(f"/relaycon/{rooms.room}/en/whep")
+    assert other["relay"]["whep_url"].endswith(f"/relaycon/{rooms.room}/en/whep?monitor=1")
     assert other["relay"]["on_air"] is False
 
 
@@ -157,7 +157,7 @@ async def test_coordinator_switches_the_relay_and_open_booths_follow(rooms, sent
     pushed = _relay_messages(sent)
     # The French booth is the relay: told so, but given nothing to play.
     assert pushed[rooms.fr_booth] == {"type": "booth:relay", "relay_booth_id": rooms.fr_booth, "relay": None}
-    assert pushed[rooms.en_booth]["relay"]["whep_url"].endswith(f"/relaycon/{rooms.room}/fr/whep")
+    assert pushed[rooms.en_booth]["relay"]["whep_url"].endswith(f"/relaycon/{rooms.room}/fr/whep?monitor=1")
     # Another room's booth hears nothing about this room's relay.
     assert rooms.de_booth not in pushed
 

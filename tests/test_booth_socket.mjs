@@ -7,9 +7,9 @@ import { micIsActive, watchMicTracks } from '../portal/static/js/mic-activity.js
 import * as boothRelay from '../portal/static/js/booth-relay.js'
 
 const source = readFileSync(new URL('../portal/static/js/interpreter-booth.js', import.meta.url), 'utf8')
-  .replace(/^import .* from '\.\/booth-reconnect.js'\n/, '')
-  .replace(/^import .* from '\.\/mic-activity.js'\n/, '')
-  .replace(/^import .* from '\.\/booth-relay.js'\n/, '')
+  .replace(/^import .* from '\.\/booth-reconnect.js'\r?\n/, '')
+  .replace(/^import .* from '\.\/mic-activity.js'\r?\n/, '')
+  .replace(/^import .* from '\.\/booth-relay.js'\r?\n/, '')
   .replace('boot().catch((error) => {', 'Promise.resolve().catch((error) => {')
 
 function harness({ getUserMedia = async () => ({ getAudioTracks: () => [] }) } = {}) {

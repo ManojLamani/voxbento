@@ -109,11 +109,14 @@ def relay_payload(source: RelaySource | None, booth_id: str) -> dict | None:
     """
     if source is None or source.booth_id == booth_id:
         return None
+    # Imported here: portal.usage imports the WebSocket manager, which imports this module.
+    from portal.usage import MONITOR_QUERY
+
     return {
         "booth_id": source.booth_id,
         "language_code": source.language_code,
         "language_name": source.language_name,
-        "whep_url": f"{settings.mediamtx_whip_base}/{source.mediamtx_path}/whep",
+        "whep_url": f"{settings.mediamtx_whip_base}/{source.mediamtx_path}/whep?{MONITOR_QUERY}",
         "on_air": is_on_air(source.booth_id),
     }
 
