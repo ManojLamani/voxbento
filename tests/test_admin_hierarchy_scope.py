@@ -1370,7 +1370,7 @@ class TestSiblingSubresourceSecurity:
                 assert booth.status_code == 200
                 assert ("<option value='floor'" in booth.text) == floor
                 assert ("<option value='jitsi'" in booth.text) == meeting
-                assert "<option value='relay'>Relay (German)" in booth.text
+                assert "<option value='relay' id='monitor-relay-option'>Relay (German)" in booth.text
 
     @pytest.mark.anyio
     async def test_room_edit_transcription_section_updates_fields(self, booth_scope):
